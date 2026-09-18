@@ -1,0 +1,489 @@
+<button class="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle sound">🔊</button>
+<div class="app" id="app">
+
+  <!-- WELCOME -->
+  <section class="screen active" id="screen-welcome">
+    <div class="home-sky" aria-hidden="true">
+      <span class="sun-glow"></span>
+      <span class="cloud-shape" style="width:90px; height:34px; top:6%; opacity:0.9; animation-duration:34s; animation-delay:-6s;"></span>
+      <span class="cloud-shape" style="width:140px; height:48px; top:16%; opacity:0.7; animation-duration:52s; animation-delay:-20s;"></span>
+      <span class="cloud-shape" style="width:70px; height:26px; top:32%; opacity:0.9; animation-duration:26s; animation-delay:-2s;"></span>
+      <span class="cloud-shape" style="width:160px; height:54px; top:2%; opacity:0.55; animation-duration:65s; animation-delay:-38s;"></span>
+      <span class="cloud-shape" style="width:60px; height:22px; top:24%; opacity:0.85; animation-duration:22s; animation-delay:-12s;"></span>
+      <span class="cloud-shape" style="width:110px; height:38px; top:40%; opacity:0.5; animation-duration:48s; animation-delay:-28s;"></span>
+      <span class="bird" style="top:12%; animation-duration:16s; animation-delay:-3s;">🐦</span>
+      <span class="bird" style="top:20%; animation-duration:20s; animation-delay:-11s; font-size:16px;">🐦</span>
+      <span class="sparkle" style="width:6px; height:6px; top:10%; left:20%; animation-duration:3s; animation-delay:0s;"></span>
+      <span class="sparkle" style="width:4px; height:4px; top:15%; left:70%; animation-duration:4s; animation-delay:-1.5s;"></span>
+      <span class="sparkle" style="width:5px; height:5px; top:8%; left:45%; animation-duration:3.5s; animation-delay:-2.2s;"></span>
+      <span class="sparkle" style="width:4px; height:4px; top:26%; left:85%; animation-duration:4.5s; animation-delay:-0.8s;"></span>
+    </div>
+    <div class="card big-center">
+      <div class="mascot-wrap"><span class="mascot" id="mascot-welcome">🐼</span></div>
+      <h1 class="title">Word<br><span class="accent">Adventure</span></h1>
+      <p class="tagline">Pip the Panda has four games for you today!</p>
+      <div class="choice-grid" style="grid-template-columns:1fr 1fr; margin-top:20px;">
+        <div class="choice-card" onclick="goTo('language')">
+          <span class="emoji">📝</span>Sentence<br>Builder
+        </div>
+        <div class="choice-card" onclick="goTo('vocab-base')">
+          <span class="emoji">🔤</span>Word<br>Match
+        </div>
+        <div class="choice-card" onclick="goTo('story-language')">
+          <span class="emoji">📖</span>Story<br>Blanks
+        </div>
+        <div class="choice-card" onclick="goTo('ringgit-role')">
+          <span class="emoji">💰</span>Ringgit<br>Shop
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE SELECT -->
+  <section class="screen" id="screen-language">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Choose your language</h2>
+      <p class="tagline">Pick the language you want to play in.</p>
+      <div class="choice-grid" id="language-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- LEVEL SELECT -->
+  <section class="screen" id="screen-level">
+    <button class="icon-btn home-btn" onclick="goTo('language')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="level-heading">Choose your level</h2>
+      <div class="choice-grid" id="level-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section class="screen" id="screen-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="instr-title">How to play</h2>
+      <p class="tagline" id="instr-text"></p>
+      <div class="demo-row">
+        <span class="demo-tile">happy</span><span class="demo-tile">I</span><span class="demo-tile">today</span><span class="demo-tile">am</span>
+      </div>
+      <div class="arrow" style="text-align:center;">⬇ tap in the right order ⬇</div>
+      <div class="demo-row">
+        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">I</span>
+        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">am</span>
+        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">happy</span>
+        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">today</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-game" onclick="startGame()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMEPLAY -->
+  <section class="screen" id="screen-game">
+    <button class="icon-btn home-btn" onclick="quitSentenceGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="top-bar">
+        <span class="pill" id="question-counter">Q 1/10</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="score-pill">🏅 0/100</span>
+      </div>
+      <div class="mascot-wrap"><span class="mascot" id="mascot-game">🐼</span></div>
+      <div class="speech" id="mascot-speech">Let's build this sentence!</div>
+      <div class="sentence-target" id="sentence-target"></div>
+      <div class="hint-line" id="hint-line">Tap a placed word to remove it. This question is worth <span id="q-marks-left">10</span> marks.</div>
+      <div class="word-bank" id="word-bank"></div>
+      <div class="feedback-line" id="feedback-line"></div>
+      <div class="btn-row">
+        <button class="btn sun" id="btn-check" onclick="checkAnswer()">Check ✓</button>
+        <button class="btn secondary" id="btn-clear" onclick="clearAnswer()">Clear ↺</button>
+        <button class="btn green" id="btn-next" onclick="nextQuestion()" style="display:none;">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILL IN THE BLANK: MODE SELECT -->
+  <section class="screen" id="screen-fillblank-mode">
+    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="fillblank-mode-heading">Choose a mode</h2>
+      <div class="choice-grid" id="fillblank-mode-grid"></div>
+    </div>
+  </section>
+
+  <!-- FILL IN THE BLANK: INSTRUCTIONS -->
+  <section class="screen" id="screen-fillblank-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('fillblank-mode')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="fillblank-instr-title">How to play</h2>
+      <p class="tagline" id="fillblank-instr-text"></p>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-fillblank" onclick="startFillBlankGame()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILL IN THE BLANK: GAMEPLAY -->
+  <section class="screen" id="screen-fillblank-game">
+    <button class="icon-btn home-btn" onclick="quitFillBlankGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="top-bar">
+        <span class="pill" id="fillblank-counter">Q 1/10</span>
+        <div class="progress-track"><div class="progress-fill" id="fillblank-progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="fillblank-score-pill">🏅 0/100</span>
+      </div>
+      <div class="mascot-wrap"><span class="mascot" id="mascot-fillblank">🐼</span></div>
+      <div class="speech" id="fillblank-speech">Pick the missing word!</div>
+      <div class="story-text" id="fillblank-sentence"></div>
+      <div class="hint-line" id="fillblank-hint-line"></div>
+      <div id="fillblank-options-wrap"></div>
+      <div class="feedback-line" id="fillblank-feedback-line"></div>
+      <div class="btn-row">
+        <button class="btn sun" id="btn-fillblank-check" onclick="checkFillBlankAnswer()">Check ✓</button>
+        <button class="btn green" id="btn-fillblank-next" onclick="nextFillBlankQuestion()" style="display:none;">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOCAB: BASE LANGUAGE SELECT -->
+  <section class="screen" id="screen-vocab-base">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="vocab-base-heading">Which language do you know best?</h2>
+      <p class="tagline">We'll show clues in this language.</p>
+      <div class="choice-grid" id="vocab-base-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB: TARGET LANGUAGE SELECT -->
+  <section class="screen" id="screen-vocab-target">
+    <button class="icon-btn home-btn" onclick="goTo('vocab-base')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="vocab-target-heading">Which language do you want to match?</h2>
+      <div class="choice-grid" id="vocab-target-grid" style="grid-template-columns:1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- VOCAB: INSTRUCTIONS -->
+  <section class="screen" id="screen-vocab-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('vocab-target')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="vocab-instr-title">How to play</h2>
+      <p class="tagline" id="vocab-instr-text"></p>
+      <div class="demo-row" id="vocab-demo-row"></div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-vocab" onclick="startVocabGame()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOCAB: GAMEPLAY -->
+  <section class="screen" id="screen-vocab-game">
+    <button class="icon-btn home-btn" onclick="quitVocabGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="top-bar">
+        <span class="pill" id="vocab-counter">Matched 0/10</span>
+        <div class="progress-track"><div class="progress-fill" id="vocab-progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="vocab-score-pill">⭐ 0</span>
+      </div>
+      <div class="mascot-wrap"><span class="mascot" id="mascot-vocab">🐼</span></div>
+      <div class="speech" id="vocab-speech">Tap a word, then tap its match!</div>
+      <div id="vocab-bonus-banner" class="hint-line" style="display:none; text-align:center; background:#FFF3D6; border:2px dashed #E8A33D; border-radius:14px; padding:8px 12px; margin-bottom:10px; font-weight:800; color:#8a5a12;"></div>
+      <div class="vocab-grid" id="vocab-grid-wrap">
+        <div class="vocab-col" id="vocab-col-left"></div>
+        <div class="vocab-col" id="vocab-col-right"></div>
+      </div>
+      <div id="vocab-review-wrap" style="display:none;">
+        <div class="hint-line" id="vocab-review-title">🎉 Great job! Take a moment to review these words before you continue.</div>
+        <div class="receipt-list" id="vocab-review-list"></div>
+        <div class="btn-row">
+          <button class="btn green" id="btn-vocab-continue" onclick="vocabContinueAfterReview()">Continue ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY: LANGUAGE SELECT -->
+  <section class="screen" id="screen-story-language">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Choose your language</h2>
+      <p class="tagline">Pick the language you want to play in.</p>
+      <div class="choice-grid" id="story-language-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- STORY: LEVEL SELECT -->
+  <section class="screen" id="screen-story-level">
+    <button class="icon-btn home-btn" onclick="goTo('story-language')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="story-level-heading">Choose your level</h2>
+      <div class="choice-grid" id="story-level-grid"></div>
+    </div>
+  </section>
+
+  <!-- STORY: INSTRUCTIONS -->
+  <section class="screen" id="screen-story-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('story-level')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="story-instr-title">How to play</h2>
+      <p class="tagline" id="story-instr-text"></p>
+      <div class="demo-row">
+        <span class="demo-tile">sunny</span><span class="demo-tile">tall</span><span class="demo-tile">sweet</span>
+      </div>
+      <div class="arrow" style="text-align:center;">⬇ tap a word to fill the next blank ⬇</div>
+      <div class="demo-row">
+        <span class="demo-tile" style="background:#FFF3D6; box-shadow:0 4px 0 #D6A200;">____1____</span>
+        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">sunny</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-story" onclick="startStoryGame()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY: GAMEPLAY -->
+  <section class="screen" id="screen-story-game">
+    <button class="icon-btn home-btn" onclick="quitStoryGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="top-bar">
+        <span class="pill" id="story-counter">Story 1/4</span>
+        <div class="progress-track"><div class="progress-fill" id="story-progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="story-score-pill">⭐ 0</span>
+      </div>
+      <div class="mascot-wrap"><span class="mascot" id="mascot-story">🐼</span></div>
+      <div class="speech" id="story-speech">Fill in the blanks!</div>
+      <h3 style="text-align:center;" id="story-title"></h3>
+      <div class="story-text" id="story-text"></div>
+      <div class="hint-line" id="story-hint-line"></div>
+      <div class="word-bank" id="story-word-bank"></div>
+      <div class="feedback-line" id="story-feedback-line"></div>
+      <div class="btn-row">
+        <button class="btn sun" id="btn-story-check" onclick="checkStoryAnswer()">Check ✓</button>
+        <button class="btn secondary" id="btn-story-clear" onclick="clearStoryAnswer()">Clear ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: ROLE SELECT -->
+  <section class="screen" id="screen-ringgit-role">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Ringgit Shop</h2>
+      <p class="tagline">Do you want to be the Buyer, the Seller, or play with a friend?</p>
+      <div class="choice-grid" style="grid-template-columns:1fr 1fr 1fr;">
+        <div class="choice-card" onclick="pickRinggitRole('buyer')"><span class="emoji">🛒</span>Buyer</div>
+        <div class="choice-card" onclick="pickRinggitRole('seller')"><span class="emoji">🧾</span>Seller</div>
+        <div class="choice-card" onclick="pickRinggitRole('both')"><span class="emoji">👥</span>Two<br>Players</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: DIFFICULTY SELECT -->
+  <section class="screen" id="screen-ringgit-difficulty">
+    <button class="icon-btn home-btn" onclick="goTo('ringgit-role')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Choose your level</h2>
+      <div class="choice-grid" style="grid-template-columns:1fr 1fr 1fr;">
+        <div class="choice-card" onclick="pickRinggitDifficulty('easy')"><span class="emoji">🌱</span>Easy</div>
+        <div class="choice-card" onclick="pickRinggitDifficulty('medium')"><span class="emoji">🌟</span>Medium</div>
+        <div class="choice-card" onclick="pickRinggitDifficulty('hard')"><span class="emoji">🔥</span>Hard</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: INSTRUCTIONS -->
+  <section class="screen" id="screen-ringgit-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('ringgit-difficulty')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="ringgit-instr-title">How to play</h2>
+      <p class="tagline" id="ringgit-instr-text"></p>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-ringgit" onclick="startRinggitRound()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: BUYER GAME -->
+  <section class="screen" id="screen-ringgit-buyer-game">
+    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot" id="mascot-ringgit-buyer">🐼</span></div>
+      <div class="mission-banner" id="ringgit-buyer-player-badge" style="display:none; background:#FFE9A8; color:#7a5b00; font-weight:800;"></div>
+      <div class="mission-banner" id="ringgit-mission"></div>
+      <div class="budget-banner" id="ringgit-budget-label"></div>
+      <div class="money-row" id="ringgit-budget-money"></div>
+      <div class="product-grid" id="ringgit-product-grid"></div>
+      <div class="cart-summary" id="ringgit-cart-summary"></div>
+      <div class="hint-line">💡 Tip: add up the prices in your head as you go — try to match your budget!</div>
+      <div class="feedback-line" id="ringgit-buyer-feedback"></div>
+      <div class="btn-row">
+        <button class="btn sun" id="btn-ringgit-submit" onclick="submitBuyerRound()">Submit ✓</button>
+        <button class="btn green" id="btn-ringgit-next" onclick="goToRinggitResults()" style="display:none;">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: HAND-OFF (Two Players mode) -->
+  <section class="screen" id="screen-ringgit-handoff">
+    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Great Shopping! 🛍️</h2>
+      <p class="tagline" id="ringgit-handoff-text">Pass the device to Player 2 — the Seller!</p>
+      <div class="btn-row">
+        <button class="btn green" onclick="proceedToSellerPhase()">🧾 I'm the Seller — Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGGIT: SELLER GAME -->
+  <section class="screen" id="screen-ringgit-seller-game">
+    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot" id="mascot-ringgit-seller">🐼</span></div>
+      <div class="mission-banner" id="ringgit-seller-player-badge" style="display:none; background:#FFE9A8; color:#7a5b00; font-weight:800;"></div>
+      <div style="text-align:center;" id="ringgit-seller-timer-wrap">
+        <span class="pill stars-earned" id="ringgit-seller-timer" style="display:none;">⏱ 0s</span>
+      </div>
+      <div class="mission-banner">Give the customer their correct change!</div>
+      <div class="cart-summary" id="ringgit-receipt"></div>
+      <div class="budget-banner" id="ringgit-paid-label"></div>
+      <div class="money-row" id="ringgit-paid-money"></div>
+      <div class="hint-line">Tap coins and notes below to give change.</div>
+      <div class="money-row" id="ringgit-money-tray"></div>
+      <div class="cart-summary" id="ringgit-change-summary"></div>
+      <div class="feedback-line" id="ringgit-seller-feedback"></div>
+      <div class="btn-row">
+        <button class="btn secondary" id="btn-ringgit-undo" onclick="undoChangeTile()">Undo ↺</button>
+        <button class="btn secondary" id="btn-ringgit-clear" onclick="clearChangeTiles()">Clear ✕</button>
+        <button class="btn sun" id="btn-ringgit-submit-change" onclick="submitSellerChange()">Submit ✓</button>
+        <button class="btn green" id="btn-ringgit-next-seller" onclick="goToRinggitResults()" style="display:none;">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATH: LANGUAGE SELECT -->
+  <section class="screen" id="screen-math-language">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;">Choose your language</h2>
+      <p class="tagline">Pick the language you want to play in.</p>
+      <div class="choice-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="choice-card" onclick="pickMathLang('en')"><span class="emoji">🇬🇧</span>English</div>
+        <div class="choice-card" onclick="pickMathLang('zh')"><span class="emoji">🇨🇳</span>简体中文</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATH: YEAR SELECT -->
+  <section class="screen" id="screen-math-year">
+    <button class="icon-btn home-btn" onclick="goTo('math-language')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="math-year-heading">Choose your year</h2>
+      <div class="choice-grid" id="math-year-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- MATH: INSTRUCTIONS -->
+  <section class="screen" id="screen-math-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('math-year')" aria-label="Back">⬅</button>
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot">🐼</span></div>
+      <h2 style="text-align:center;" id="math-instr-title">How to play</h2>
+      <p class="tagline" id="math-instr-text"></p>
+      <p class="tagline" id="math-instr-note" style="font-size:12px; color:#8b84b8;"></p>
+      <div class="btn-row">
+        <button class="btn green" id="btn-start-math" onclick="startMathGame()">⭐ Let's Play!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATH: GAMEPLAY -->
+  <section class="screen" id="screen-math-game">
+    <button class="icon-btn home-btn" onclick="quitMathGame()" aria-label="Stop and exit">🏠</button>
+    <div class="card">
+      <div class="top-bar">
+        <span class="pill" id="math-counter">Q 1/10</span>
+        <div class="progress-track"><div class="progress-fill" id="math-progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="math-score-pill">🏅 0/100</span>
+      </div>
+      <div class="mascot-wrap"><span class="mascot" id="mascot-math">🐼</span></div>
+
+      <div id="math-loading-wrap" style="display:none; text-align:center;">
+        <div class="speech" id="math-loading-text">🤔 Pip is thinking of a question...</div>
+      </div>
+
+      <div id="math-error-wrap" style="display:none; text-align:center;">
+        <div class="science-explain" id="math-error-text" style="text-align:center;"></div>
+        <div class="btn-row">
+          <button class="btn sun" onclick="requestMathQuestion()">🔄 Try Again</button>
+        </div>
+      </div>
+
+      <div id="math-question-wrap" style="display:none;">
+        <div class="science-scenario" id="math-scenario"></div>
+        <div class="science-question" id="math-question"></div>
+        <div style="text-align:center; margin:14px 0;">
+          <input type="number" id="math-answer-input" class="math-answer-input" placeholder="?" inputmode="decimal" onkeydown="if(event.key==='Enter') checkMathAnswer();">
+        </div>
+        <div class="feedback-line" id="math-feedback-line"></div>
+        <div class="btn-row">
+          <button class="btn sun" id="btn-math-check" onclick="checkMathAnswer()">Check ✓</button>
+          <button class="btn green" id="btn-math-next" onclick="nextMathQuestion()" style="display:none;">Next ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="screen-results">
+    <div class="card">
+      <div class="mascot-wrap"><span class="mascot" id="mascot-results">🐼</span></div>
+      <div class="grade-badge" id="grade-emoji">🏆</div>
+      <div class="grade-label" id="grade-label">A+</div>
+      <div class="grade-msg" id="grade-msg">Excellent!</div>
+      <div class="stars-row" id="stars-row"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="stat-score">10</div><div class="lbl">SCORE</div></div>
+        <div class="stat"><div class="num" id="stat-correct">10</div><div class="lbl" id="stat-correct-label">CORRECT</div></div>
+        <div class="stat"><div class="num" id="stat-wrong">0</div><div class="lbl" id="stat-wrong-label">INCORRECT</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-result-1" onclick="startGame()">🔁 Play Again</button>
+        <button class="btn secondary" id="btn-result-2" onclick="goTo('level')">🌐 Change Level</button>
+        <button class="btn" id="btn-result-3" onclick="goTo('welcome')">🏠 Home</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- QUIT CONFIRMATION MODAL -->
+<div class="modal-overlay" id="quit-modal-overlay">
+  <div class="card modal-card">
+    <div class="mascot-wrap"><span class="mascot" id="quit-modal-mascot">🐼</span></div>
+    <p class="tagline" id="quit-modal-text" style="margin-top:0;">Stop playing now? Your score so far will be saved.</p>
+    <div class="btn-row">
+      <button class="btn green" id="quit-modal-cancel" onclick="closeQuitModal()">Keep Playing</button>
+      <button class="btn secondary" id="quit-modal-confirm" onclick="confirmQuitNow()">Stop</button>
+    </div>
+  </div>
+</div>
